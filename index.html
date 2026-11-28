@@ -1,134 +1,164 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navidad Tecnológica AR</title>
 
-<title>Navidad Tecnologica AR</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-
-<script>
-AFRAME.registerComponent('nieve', {
-  init: function () {
-    this.copos = [];
-
-    for (let i = 0; i < 70; i++) {
-      const copo = document.createElement('a-sphere');
-
-      copo.setAttribute('radius', 0.008);
-      copo.setAttribute('color', '#FFFFFF');
-      copo.setAttribute('material', 'shader: flat');
-
-      copo.setAttribute('position', {
-        x: Math.random() * 2 - 1,
-        y: Math.random() * 2 - 1,
-        z: Math.random() * 0.6
-      });
-
-      this.el.appendChild(copo);
-      this.copos.push(copo);
+  <style>
+    body { margin: 0; overflow: hidden; font-family: Arial, sans-serif; }
+    .hint {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.65);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      z-index: 9999;
+      font-size: 14px;
+      text-align: center;
     }
-  },
+  </style>
 
-  tick: function (time, delta) {
-    this.copos.forEach(copo => {
-      const p = copo.object3D.position;
-      p.y -= delta * 0.0002;
-
-      if (p.y < -1) {
-        p.y = 1;
+  <script>
+    AFRAME.registerComponent('snow-system', {
+      init: function () {
+        this.flakes = [];
+        for (let i = 0; i < 60; i++) {
+          const flake = document.createElement('a-sphere');
+          flake.setAttribute('radius', 0.01);
+          flake.setAttribute('color', '#FFFFFF');
+          flake.setAttribute('opacity', 0.85);
+          flake.setAttribute('position', {
+            x: (Math.random() * 2) - 1,
+            y: Math.random() * 1.8,
+            z: Math.random() * 0.5
+          });
+          this.el.appendChild(flake);
+          this.flakes.push(flake);
+        }
+      },
+      tick: function (time, delta) {
+        this.flakes.forEach(flake => {
+          const p = flake.object3D.position;
+          p.y -= delta * 0.0004;
+          if (p.y < -0.8) {
+            p.y = 1.2;
+            p.x = (Math.random() * 2) - 1;
+          }
+        });
       }
     });
-  }
-});
-</script>
+  </script>
 </head>
 
-<body style="margin:0; overflow:hidden;">
+<body>
+  <div class="hint">
+    Escanea el QR o abre esta página en tu celular y apunta a la decoración del muñeco de nieve.
+  </div>
 
-<a-scene
-  mindar-image="imageTargetSrc: ./targets.mind;"
-  color-space="sRGB"
-  renderer="colorManagement: true; alpha: true"
-  vr-mode-ui="enabled: false"
-  device-orientation-permission-ui="enabled: false">
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: true; uiLoading: yes; uiScanning: yes;"
+    color-space="sRGB"
+    renderer="colorManagement: true, physicallyCorrectLights"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+  >
+    <a-assets></a-assets>
 
-  <a-camera position="0 0 0"
-            look-controls="enabled: false">
-  </a-camera>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-  <a-entity mindar-image-target="targetIndex: 0">
+    <!-- Target 0 = marcador.jpg -->
+    <a-entity mindar-image-target="targetIndex: 0">
 
-    <!-- Nieve animada -->
-    <a-entity nieve></a-entity>
+      <!-- Nieve -->
+      <a-entity snow-system position="0 0 0.15"></a-entity>
 
-    <!-- Esfera dorada -->
-    <a-sphere
-      position="-0.6 0.3 0.15"
-      radius="0.09"
-      color="#FFD700"
-      animation="property: position;
-                 to: -0.6 0.6 0.15;
-                 dur: 1800;
-                 dir: alternate;
-                 loop: true">
-    </a-sphere>
+      <!-- Texto principal -->
+      <a-text
+        value="FELIZ NAVIDAD"
+        color="#FFD700"
+        align="center"
+        width="2"
+        position="0 0.9 0.1"
+        animation="property: scale; to: 1.12 1.12 1.12; dir: alternate; dur: 1200; loop: true">
+      </a-text>
 
-    <!-- Esfera tecnologica -->
-    <a-sphere
-      position="0.6 0.3 0.15"
-      radius="0.09"
-      color="#00E5FF"
-      animation="property: position;
-                 to: 0.6 0.6 0.15;
-                 dur: 2200;
-                 dir: alternate;
-                 loop: true">
-    </a-sphere>
+      <a-text
+        value="INFORMATICA"
+        color="#00E5FF"
+        align="center"
+        width="1.5"
+        position="0 0.72 0.1">
+      </a-text>
 
-    <!-- Regalo digital -->
-    <a-box
-      position="0 -0.6 0.2"
-      width="0.22"
-      height="0.22"
-      depth="0.22"
-      color="#D00035"
-      animation="property: rotation;
-                 to: 0 360 0;
-                 dur: 5000;
-                 easing: linear;
-                 loop: true">
-    </a-box>
+      <!-- Circuitos -->
+      <a-plane position="-0.32 0.06 0.05" width="0.55" height="0.22" color="#00E5FF" opacity="0.18"></a-plane>
+      <a-plane position="0.30 0.06 0.05" width="0.55" height="0.22" color="#00E5FF" opacity="0.18"></a-plane>
 
-    <!-- Mensaje navideno -->
-    <a-text
-      value="FELIZ NAVIDAD"
-      position="0 0.8 0.1"
-      align="center"
-      color="#FFD700"
-      width="2"
-      animation="property: scale;
-                 to: 1.15 1.15 1.15;
-                 dir: alternate;
-                 dur: 1200;
-                 loop: true">
-    </a-text>
+      <!-- Santa holográfico -->
+      <a-text
+        value="🎅"
+        align="center"
+        width="2"
+        color="#7DF9FF"
+        position="0.62 -0.28 0.12"
+        animation="property: position; to: 0.62 -0.22 0.12; dir: alternate; dur: 1500; loop: true">
+      </a-text>
 
-    <a-text
-      value="DEPARTAMENTO DE INFORMATICA"
-      position="0 0.68 0.1"
-      align="center"
-      color="#00E5FF"
-      width="1.6">
-    </a-text>
+      <!-- Plataforma holográfica -->
+      <a-ring
+        position="0.62 -0.53 0.1"
+        radius-inner="0.12"
+        radius-outer="0.17"
+        color="#00E5FF"
+        rotation="-90 0 0"
+        animation="property: rotation; to: -90 360 0; dur: 5000; easing: linear; loop: true">
+      </a-ring>
 
-  </a-entity>
+      <!-- Regalos -->
+      <a-box
+        position="-0.35 -0.56 0.12"
+        width="0.14" height="0.14" depth="0.14"
+        color="#00D9FF"
+        animation="property: rotation; to: 0 360 0; dur: 5000; loop: true; easing: linear">
+      </a-box>
 
-</a-scene>
+      <a-box
+        position="0 -0.56 0.12"
+        width="0.16" height="0.16" depth="0.16"
+        color="#FFD700"
+        animation="property: rotation; to: 0 -360 0; dur: 4500; loop: true; easing: linear">
+      </a-box>
+
+      <a-box
+        position="0.85 -0.56 0.12"
+        width="0.14" height="0.14" depth="0.14"
+        color="#00D9FF"
+        animation="property: rotation; to: 0 360 0; dur: 5300; loop: true; easing: linear">
+      </a-box>
+
+      <!-- Esferas tecnológicas -->
+      <a-sphere
+        position="-0.75 0.55 0.15"
+        radius="0.08"
+        color="#00E5FF"
+        animation="property: position; to: -0.75 0.68 0.15; dir: alternate; dur: 1800; loop: true">
+      </a-sphere>
+
+      <a-sphere
+        position="0.78 0.55 0.15"
+        radius="0.08"
+        color="#FFD700"
+        animation="property: position; to: 0.78 0.68 0.15; dir: alternate; dur: 2200; loop: true">
+      </a-sphere>
+
+    </a-entity>
+  </a-scene>
 </body>
 </html>
