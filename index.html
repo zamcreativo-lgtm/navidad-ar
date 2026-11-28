@@ -28,6 +28,30 @@
   a{color:#8ef5ff}
   .a-enter-vr,.a-enter-ar,.a-orientation-modal,.mindar-ui-overlay,.mindar-ui-scanning{display:none!important}
   button[aria-pressed="false"]{opacity:.65}
+
+/* CORRECCION NAVIDAD AR 3.1 */
+
+html, body {
+    background: transparent !important;
+}
+
+a-scene {
+    background: transparent !important;
+}
+
+.a-canvas {
+    background: transparent !important;
+}
+
+#fxOverlay {
+    display: none !important;
+}
+
+#snowOverlay {
+    background: transparent !important;
+    z-index: 90 !important;
+}
+
 </style>
 </head>
 <body>
@@ -309,9 +333,7 @@ function capturePhoto(){
     compositeSource(ctx, v, vr, out.width, out.height, gr);
     ctx.drawImage(gl,0,0,out.width,out.height);
     if(snowOn && snowCanvas.width && snowCanvas.height) compositeSource(ctx, snowCanvas, snowCanvas.getBoundingClientRect(), out.width, out.height, gr);
-    if(fxCanvas.width && fxCanvas.height) compositeSource(ctx, fxCanvas, fxCanvas.getBoundingClientRect(), out.width, out.height, gr);
-    out.toBlob(blob=>{
-      if(!blob) return status('No se pudo guardar');
+         if(!blob) return status('No se pudo guardar');
       if($('shot').src.startsWith('blob:')) URL.revokeObjectURL($('shot').src);
       const url=URL.createObjectURL(blob); $('shot').src=url; $('save').href=url; $('preview').style.display='flex';
     }, 'image/png');
