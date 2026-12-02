@@ -1,0 +1,262 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Navidad AR 5.6 REAL HOLOGRAM</title><script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script><script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script><style>html,body{width:100%;height:100%;margin:0;overflow:hidden}a-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}body{margin:0;font:15px system-ui;color:white;background:#101c25}#ui{position:fixed;inset:0;z-index:100;pointer-events:none}button,details{pointer-events:auto;background:#10232de6;color:white;border:1px solid #48c8df;border-radius:12px;padding:11px; font:inherit}#status{position:absolute;top:12px;left:12px;background:#10232de6;padding:12px;border-radius:10px;max-width:65%}#controls{position:absolute;right:12px;top:20%;display:grid;gap:8px}#photo{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);border:3px solid white;border-radius:50%;width:64px;height:64px;font-size:26px}details{position:absolute;bottom:16px;left:12px;max-width:185px}label{display:block}input{width:100%}#preview{position:fixed;inset:0;background:#000e;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px}#photo:disabled{opacity:.4}#preview img{max-width:95vw;max-height:75vh}a{color:#8ef5ff}#snowOverlay{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90!important;display:block!important;visibility:visible!important}button[aria-pressed="false"]{opacity:.65} .a-enter-vr,.a-enter-ar{display:none!important}  select{max-width:100%;color:white;background:#10232d;border:1px solid #48c8df;padding:5px;border-radius:6px} #ui details{max-height:65vh;overflow:auto} #resetCal{padding:6px;font-size:12px} #controls{top:12%;max-height:65vh;overflow:auto}#exitImm{display:none;position:absolute;top:12px;right:12px}#ui.immersive #controls,#ui.immersive #status,#ui.immersive details{display:none}#ui.immersive #exitImm{display:block}#videoPreview{max-width:95vw;max-height:70vh} 
+@media (orientation:landscape){#status{top:8px;left:10px;max-width:56%;font-size:12px;padding:7px 10px}#controls{top:8px;right:8px;grid-template-columns:repeat(2,minmax(75px,auto));gap:5px;max-height:70vh}#controls button{font-size:12px;padding:7px 9px}#photo{bottom:10px;width:52px;height:52px;font-size:20px}#ui details{bottom:8px;max-height:70vh;max-width:180px;font-size:12px;padding:7px}#preview img,#videoPreview{max-height:72vh;max-width:90vw}}
+
+#giftState{position:absolute;top:70px;left:12px;background:#10232de6;padding:5px 8px;border-radius:8px;font-size:12px;pointer-events:none}#ui.immersive #giftState{display:none}
+#controls{right:max(8px,env(safe-area-inset-right));top:15%;gap:6px}#controls button{min-height:42px}#photo{bottom:max(12px,env(safe-area-inset-bottom))}#preview{padding:8px;box-sizing:border-box}#preview img,#videoPreview{object-fit:contain;max-width:94vw;max-height:70dvh}
+@media (orientation:landscape){#controls{top:50%;transform:translateY(-50%);right:max(8px,env(safe-area-inset-right));grid-template-columns:1fr;gap:4px;max-height:83dvh}#controls button{min-height:30px;padding:5px 8px;font-size:11px}#status{max-width:52%;top:6px}#giftState{top:43px;font-size:10px}#photo{left:auto;right:105px;bottom:8px;transform:none;width:48px;height:48px}#ui details{left:max(8px,env(safe-area-inset-left));max-height:78dvh;max-width:190px}#exitImm{right:max(8px,env(safe-area-inset-right))}#ui.immersive #photo{right:12px}}
+
+#arIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  overflow: auto;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 50% 0%, #214e45, transparent 65%), #091c1b;
+  color: #fff9e9;
+}
+#arIntro[hidden] { display: none; }
+.ar-intro-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 450px);
+  box-sizing: border-box;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid #bb9e5a;
+  border-radius: 22px;
+  background: #102923;
+  text-align: center;
+  box-shadow: 0 18px 55px #0006;
+}
+.ar-intro-card h1 { margin: 0; font: 700 clamp(27px, 7vw, 44px)/1.05 Georgia, serif; }
+.ar-intro-card p { margin: 0; }
+.ar-intro-instruction { color: #ffe1a0; font-size: clamp(15px, 4vw, 19px); }
+.ar-intro-marker {
+  display: block;
+  width: min(100%, 285px);
+  height: auto;
+  max-height: 43dvh;
+  object-fit: contain;
+  box-sizing: border-box;
+  border: 3px solid #f3d490;
+  border-radius: 12px;
+  background: #091c1b;
+}
+#introStatus { color: #dcebe1; font-size: 13px; }
+#introRetry { border-color: #f3d490; }
+@media (orientation: landscape) and (max-height: 540px) {
+  .ar-intro-card { width: min(100%, 640px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ar-intro-marker { grid-column: 2; grid-row: 1 / 5; max-height: 76dvh; align-self: center; }
+  .ar-intro-card h1 { font-size: clamp(25px, 5vw, 38px); }
+}
+</style></head><body>
+<section id="arIntro" aria-labelledby="introTitle">
+  <div class="ar-intro-card">
+    <h1 id="introTitle">Navidad Informática</h1>
+    <p class="ar-intro-instruction">Apunta al muñeco de nieve</p>
+    <img class="ar-intro-marker" src="./Marcador.jpg" width="553" height="537"
+      alt="Marcador de referencia: muñeco de nieve con sombrero negro junto a un árbol de Navidad">
+    <p id="introStatus" role="status">Iniciando cámara…</p>
+    <button id="introRetry" type="button" hidden>Reintentar</button>
+  </div>
+</section>
+<canvas id="snowOverlay" aria-hidden="true"></canvas><div id="ui"><div id="status">Iniciando cámara…</div><div id="controls"><button id="music">♫ Música</button><button id="snow" aria-pressed="true">❄ Nieve: ON</button><button id="fx">✦ Efectos</button><button id="santaDetail" type="button" aria-pressed="false" disabled>Santa en alta calidad</button><button id="voice">🎅 Saludo</button><button id="record">● Video MP4</button><button id="immersive">Pantalla limpia</button></div><button id="restartView" hidden style="position:absolute;left:12px;top:100px">Reiniciar vista</button><button id="exitImm">Mostrar controles</button><button id="photo" disabled aria-label="Tomar foto">◉</button><details><summary>Calibrar</summary><label>Elemento<select id="calPart"><option value="all">Toda la escena</option><option value="santa">Santa y plataforma</option><option value="gifts">Regalos</option><option value="orn">Esferas</option></select></label><label>Horizontal<input id="px" type="range" min="-3" max="3" step=".05" value="0"></label><label>Vertical<input id="py" type="range" min="-3" max="3" step=".05" value="0"></label><label>Tamaño<input id="sc" type="range" min=".3" max="3" step=".05" value="1"></label><button id="resetCal" type="button">Restablecer elemento</button><small style="display:block;margin-top:6px">Ajustes guardados en este navegador</small></details></div><div id="preview"><img id="shot" alt="Foto AR"><a id="save" download="navidad-ar.png">Guardar fotografía</a><button id="close">Cerrar</button></div>
+<script>
+const intro = document.getElementById('arIntro');
+const introStatus = document.getElementById('introStatus');
+const introRetry = document.getElementById('introRetry');
+const introWait = setTimeout(() => {
+  if (!intro.hidden && introRetry.hidden) {
+    introStatus.textContent = 'Sigue cargando. Si el navegador solicita acceso a la cámara, concédelo.';
+  }
+}, 12000);
+function showIntroError(message) {
+  clearTimeout(introWait);
+  introStatus.textContent = message;
+  introRetry.hidden = false;
+}
+introRetry.onclick = () => location.reload();
+if (!window.AFRAME?.components['mindar-image']) {
+  showIntroError('No se pudo cargar la realidad aumentada. Revisa la conexión.');
+}
+AFRAME.registerComponent('steady-anchor',{init(){const T=AFRAME.THREE;this.p=new T.Vector3();this.q=new T.Quaternion();this.s=new T.Vector3();this.rp=new T.Vector3();this.rq=new T.Quaternion();this.rs=new T.Vector3();this.m=new T.Matrix4();this.inv=new T.Matrix4();this.ready=false;this.el.object3D.matrixAutoUpdate=false;},tick(t,dt){const parent=this.el.object3D.parent;if(!parent||!parent.visible){this.ready=false;return;}const raw=parent.matrix;raw.decompose(this.rp,this.rq,this.rs);if(!Number.isFinite(this.rp.x)||Math.abs(raw.determinant())<1e-10)return;const a=1-Math.exp(-Math.min(dt||16,100)/180);if(!this.ready){this.p.copy(this.rp);this.q.copy(this.rq);this.s.copy(this.rs);this.ready=true;}else{this.p.lerp(this.rp,a);this.q.slerp(this.rq,a);this.s.lerp(this.rs,a);}this.m.compose(this.p,this.q,this.s);this.inv.copy(raw).invert();this.el.object3D.matrix.multiplyMatrices(this.inv,this.m);this.el.object3D.matrixWorldNeedsUpdate=true;}});
+AFRAME.registerComponent('christmas',{init(){const T=AFRAME.THREE;this.T=T;const root=this.el.object3D;this.snowGroup=new T.Group();this.fx=new T.Group();root.add(this.snowGroup,this.fx);this.snowGroup.visible=false;const cyan=0x30dfff,gold=0xffcf60;const mat=(c,opacity=1)=>new T.MeshBasicMaterial({color:c,transparent:opacity<1,opacity,depthWrite:opacity===1});const mesh=(g,c,p,s,parent=this.fx,o=1)=>{let m=new T.Mesh(g,mat(c,o));m.position.set(...p);if(s)m.scale.set(...s);parent.add(m);return m};const ball=(r,c,p,s,parent,o)=>mesh(new T.SphereGeometry(r,16,12),c,p,s,parent,o);const box=(w,h,d,c,p,parent,o)=>mesh(new T.BoxGeometry(w,h,d),c,p,null,parent,o);const ring=(r,c,p,parent)=>{let m=mesh(new T.TorusGeometry(r,.006,8,48),c,p,null,parent);return m};const line=(pts,c,parent=this.fx)=>{let l=new T.Line(new T.BufferGeometry().setFromPoints(pts.map(p=>new T.Vector3(...p))),new T.LineBasicMaterial({color:c}));parent.add(l);return l};
+// Santa estilizado: geometría local, sin archivos GLB.
+let santa=new T.Group();santa.position.set(1.05,-.67,.23);this.fx.add(santa);this.santa=santa;let body=new T.Group();santa.add(body);const wire=(m)=>{let w=new T.LineSegments(new T.WireframeGeometry(m.geometry),new T.LineBasicMaterial({color:cyan,transparent:true,opacity:.24}));m.add(w);return m};
+wire(ball(.22,0x07516e,[0,.47,0],[1,1.25,.7],body,.68));ball(.145,0x8aeaff,[0,.79,0],[.9,1,.8],body,.9);ball(.14,0xc7faff,[0,.72,.083],[.92,.95,.48],body,.85);ball(.025,0xe0ffff,[0,.79,.124],null,body);for(let x of [-.05,.05])ball(.013,0x052d46,[x,.823,.11],null,body);let hat=mesh(new T.ConeGeometry(.145,.24,20),0x087fa9,[0,.995,0],null,body,.8);hat.rotation.z=-.25;ball(.145,0xaafaff,[0,.9,0],[1,.18,.8],body);ball(.043,0xc9ffff,[.035,1.115,0],null,body);box(.34,.065,.25,0x093248,[0,.43,0],body);box(.085,.075,.025,cyan,[0,.43,.14],body);for(let x of [-.1,.1]){wire(ball(.09,0x0a5976,[x,.19,0],[.9,2.3,.85],body,.8));ball(.09,0x0b3954,[x,.055,.045],[1,.65,1.5],body);ball(.08,0xa0faff,[x,.12,0],[1,.28,1],body)}let arm=new T.Group();arm.position.set(-.19,.62,0);body.add(arm);wire(ball(.078,0x09637e,[0,-.115,0],[1,1.9,1],arm,.85));ball(.065,0xb4faff,[0,-.25,0],null,arm);this.arm=arm;wire(ball(.075,0x09637e,[.22,.48,0],[1,2,1],body,.85));ball(.06,0xb4faff,[.24,.32,0],null,body);this.rings=[];for(let r of [.24,.34,.44]){let a=ring(r,cyan,[0,.015,0],santa);a.rotation.x=-Math.PI/2;this.rings.push(a)}
+this.orn=[];for(let i=0;i<5;i++){let g=new T.Group();g.position.set(-1.35+i*.75,.65+(i%2)*.23,.18);this.fx.add(g);let c=i%2?gold:cyan;wire(ball(.095,c,[0,0,0],null,g,.55));for(let j=0;j<3;j++){let a=ring(.097,c,[0,0,0],g);a.rotation.y=j*Math.PI/3}box(.035,.035,.035,gold,[0,.105,0],g);this.orn.push([g,g.position.y]);}
+this.gifts=[];for(let i=0;i<1;i++){let g=new T.Group();g.position.set(-.65,-.67,.2);this.fx.add(g);let d=.23+i*.025;box(d,d,d,0x087c97,[0,d/2,0],g,.7);box(d+.004,d,.035,gold,[0,d/2,0],g);box(.035,d,d+.004,gold,[0,d/2,0],g);let lid=new T.Group();lid.position.set(0,d,-d/2);g.add(lid);box(d+.035,.045,d+.035,cyan,[0,0,d/2],lid);box(.045,.05,d+.035,gold,[0,.003,d/2],lid);for(let j of [-1,1]){let a=ring(.055,gold,[j*.045,.075,d/2],lid);a.scale.set(1,.6,1);a.rotation.z=j*.4}this.gifts.push(lid)}
+this.pulses=[];for(let i=0;i<8;i++){let y=.28-i*.075;let pts=[[-1.25,y,.04],[-1.04,y,.04],[-.94,y+.06,.04],[-.69,y+.06,.04],[-.59,y+.14,.04]];line(pts,cyan);let p=ball(.014,0xe4ffff,pts[0],null,this.fx);this.pulses.push([p,new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v)))])}box(.14,.14,.02,0x087994,[-.56,-.16,.06],this.fx,.8);
+
+// 3.2: local 3D decoration only. No changes to the camera or capture layers.
+const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=128;
+const gc=glowCanvas.getContext('2d');const grad=gc.createRadialGradient(64,64,0,64,64,64);grad.addColorStop(0,'rgba(255,255,255,0.85)');grad.addColorStop(.2,'rgba(255,255,255,0.28)');grad.addColorStop(1,'rgba(255,255,255,0)');gc.fillStyle=grad;gc.fillRect(0,0,128,128);const glowTex=new T.CanvasTexture(glowCanvas);
+const glow=(parent,p,c,size,opacity=.35)=>{let q=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:c,opacity,transparent:true,depthWrite:false}));q.position.set(...p);q.scale.set(size,size,1);parent.add(q);return q};
+// Sculpted beard, moustache and coat trim, all attached to existing Santa.
+for(let i=0;i<9;i++){let a=i*Math.PI/8;ball(.047,0xc6faff,[Math.cos(a)*.105,.735-Math.sin(a)*.11,.115],[.85,1.4,.6],body,.95)}
+for(let side of [-1,1]){let m=ball(.044,0xe4ffff,[side*.039,.763,.143],[1.2,.45,.6],body,.95);m.rotation.z=side*.35;ball(.032,0x8aeaff,[side*.128,.79,0],[.6,1,.7],body,.9);ball(.036,0xe0ffff,[side*.055,.847,.112],[1,.35,.5],body,.95);ball(.077,0xc9ffff,[side*.10,.12,0],[1.1,.33,1],body,.9)}
+ball(.025,0x9cecff,[0,.786,.145],[1,1,.8],body,.95);
+for(let y of [.32,.38,.5,.56])ball(.015,0xe0ffff,[0,y,.155],null,body);
+let trim=ring(.22,0xb8ffff,[0,.25,0],body);trim.rotation.x=Math.PI/2;trim.scale.set(1,.7,1);
+for(let i=0;i<3;i++){let r=ring(.25+i*.075,0x49eaff,[0,.025+i*.012,0],santa);r.rotation.x=-Math.PI/2;this.rings.push(r)}
+glow(santa,[0,.035,0],cyan,.85,.18);
+// Ornament circuit bands and caps.
+for(let [g] of this.orn){let c=g.position.x>0?gold:cyan;for(let k=0;k<8;k++){let a=k*Math.PI/4;let p=[Math.cos(a)*.085,.04,Math.sin(a)*.085];ball(.009,c,p,null,g);line([p,[Math.cos(a)*.097,0,Math.sin(a)*.097],[Math.cos(a+.2)*.085,-.04,Math.sin(a+.2)*.085]],c,g)}glow(g,[0,0,0],c,.36,.22)}
+// Gift circuit traces, luminous corner details and rising sparks.
+this.premiumSparks=[];this.gifts.forEach((lid,i)=>{let g=lid.parent,d=.23+i*.025;for(let j of [-1,1]){let x=j*d*.31,z=d*.503;line([[x,.025,z],[x,d*.33,z],[x*.65,d*.45,z],[x*.65,d*.7,z]],cyan,g);ball(.009,cyan,[x*.65,d*.7,z],null,g)}glow(g,[0,d*.8,0],i===1?gold:cyan,d*2.1,.2);for(let k=0;k<8;k++){let a=k*Math.PI/4;let q=glow(g,[0,d,0],i===1?gold:cyan,.055,.65);this.premiumSparks.push({q,a,d,i})}});
+// A small luminous processor and contact pins, inside the tracked scene.
+for(let k=0;k<7;k++){let v=-.06+k*.02;for(let side of [-1,1]){box(.008,.035,.012,gold,[-.56+v,-.16+side*.085,.075],this.fx);box(.035,.008,.012,gold,[-.56+side*.085,-.16+v,.075],this.fx)}}
+glow(this.fx,[-.56,-.16,.08],cyan,.36,.2);
+
+const n=240;let arr=new Float32Array(n*3);this.vel=[];for(let i=0;i<n;i++){arr[i*3]=Math.random()*3.8-1.8;arr[i*3+1]=Math.random()*2.3-1;arr[i*3+2]=Math.random()*.5;this.vel.push(.12+Math.random()*.2)}let geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(arr,3));this.points=new T.Points(geo,new T.PointsMaterial({color:0xffffff,size:.013,transparent:true,opacity:.85}));this.snowGroup.add(this.points);
+// Cinematic models: original geometry remains until each GLB loads successfully.
+const slots={santa:[],gifts:[],orn:[]};this.cinematicSlots=slots;
+const wrap=(obj,key)=>{const pivot=obj.position.clone(),g=new T.Group();const parent=obj.parent;parent.add(g);g.add(obj);slots[key].push({g,pivot});};
+wrap(santa,'santa');this.orn.forEach(([g])=>wrap(g,'orn'));this.gifts.forEach(l=>wrap(l.parent,'gifts'));
+const applyHologram=(model)=>{model.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(!m)continue; m.transparent=true;m.opacity=.88;m.depthWrite=true;if(m.emissive){m.emissiveIntensity=.85;}m.needsUpdate=true;}});};
+const cache=new Map();
+const getModel=(file)=>{if(cache.has(file))return cache.get(file);const promise=new Promise((resolve,reject)=>{const e=document.createElement('a-entity');e.setAttribute('visible',false);e.addEventListener('model-loaded',ev=>{const model=ev.detail.model; e.removeObject3D('mesh');e.remove();resolve(model);},{once:true});e.addEventListener('model-error',()=>{e.remove();reject(Error(file));},{once:true});this.el.sceneEl.appendChild(e);e.setAttribute('gltf-model','url(./assets51/'+file+')');});cache.set(file,promise);return promise;};
+const install=(file,parent,old,scale=1,isSanta=false)=>getModel(file).then(template=>{const model=template.clone(true);model.scale.setScalar(scale);if(isSanta)applyHologram(model);parent.add(model);old.forEach(o=>o.visible=false);return model;}).catch(e=>{console.warn('Modelo no disponible; respaldo activo:',file,e);});
+const detail = document.getElementById('santaDetail');
+const lightSanta = install('santa.glb', santa, [body], 1, true);
+let detailedSanta;
+function setDetail(enabled, light) {
+  detailedSanta.visible = enabled;
+  if (light) light.visible = !enabled;
+  else body.visible = !enabled;
+  detail.setAttribute('aria-pressed', String(enabled));
+  detail.textContent = enabled ? 'Santa ligero' : 'Santa en alta calidad';
+}
+detail.disabled = false;
+detail.onclick = async () => {
+  detail.disabled = true;
+  try {
+    const light = await lightSanta;
+    if (detailedSanta) {
+      setDetail(!detailedSanta.visible, light);
+      return;
+    }
+    detail.textContent = 'Cargando Santa…';
+    const template = await getModel('santa-grab3d.glb');
+const model=template.clone(true); const bounds=new T.Box3().setFromObject(model);const size=bounds.getSize(new T.Vector3());const center=bounds.getCenter(new T.Vector3());
+ if(!Number.isFinite(size.y)||size.y<=0)throw Error('Dimensiones inválidas');
+ const factor=1.12/size.y;model.scale.multiplyScalar(factor);model.position.sub(new T.Vector3(center.x,bounds.min.y,center.z).multiplyScalar(factor));
+ model.traverse(o=>{if(!o.isMesh)return;const adapt=m=>{const q=m.clone();q.color.setHex(0xffffff);q.metalness=.12;q.roughness=.65;q.emissive.setHex(0x83dcff);q.emissiveMap=q.map;q.emissiveIntensity=.65;q.transparent=true;q.opacity=.94;q.depthWrite=true;q.side=T.FrontSide;q.needsUpdate=true;return q;};o.material=Array.isArray(o.material)?o.material.map(adapt):adapt(o.material);});
+    detailedSanta = new T.Group();
+    detailedSanta.add(model);
+    santa.add(detailedSanta);
+    setDetail(true, light);
+  } catch (error) {
+    cache.delete('santa-grab3d.glb');
+    detail.textContent = 'Reintentar Santa en alta calidad';
+    console.warn('Santa en alta calidad:', error);
+  } finally {
+    detail.disabled = false;
+  }
+};
+this.orn.forEach(([g],i)=>{const old=g.children.filter(o=>!o.isSprite);install(i%2?'esfera_gold.glb':'esfera_cyan.glb',g,old);});
+const giftState=document.createElement('div');giftState.id='giftState';giftState.textContent='Regalo: cargando…';document.getElementById('ui').appendChild(giftState);this.gifts.forEach((lid,i)=>{const g=lid.parent;const old=[...g.children];getModel('gift-box-stack-v56.glb?v=56').then(template=>{const model=template.clone(true);const bounds=new T.Box3().setFromObject(model);const size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());const factor=.65/Math.max(size.x,size.y,size.z);if(!Number.isFinite(factor)||factor<=0)throw Error('Dimensiones inválidas');const holder=new T.Group();holder.add(model);holder.scale.setScalar(factor);holder.position.set(-center.x*factor,-bounds.min.y*factor,-center.z*factor);g.add(holder);old.forEach(o=>{if(!this.premiumSparks.some(p=>p.q===o))o.visible=false;});giftState.textContent='Regalo stack 5.6: activo';setTimeout(()=>giftState.hidden=true,6000);}).catch(e=>{giftState.textContent='Error gift-box-stack-v56.glb: revisa assets51';console.warn('Regalo de respaldo activo',e);});});
+this.giftUntil=[0,0,0];this.giftMix=[0,0,0];this.revealStart=null;
+this.el.emit('cinematic-ready');
+},tick(t,dt){if(!this.el.parentElement.parentElement.object3D.visible||!this.fx.visible)return;let s=t/1000;for(const {q,a,d,i} of this.premiumSparks){let u=performance.now()<this.giftUntil[i]?1:Math.max(0,Math.sin(s*.9+i))*.25;q.position.set(Math.cos(a)*u*.14,d+u*.23,Math.sin(a)*u*.14);q.material.opacity=u*.65;}this.arm.rotation.z=-1.1;this.santa.position.y=-.67;this.rings.forEach((a,i)=>a.scale.setScalar(1+Math.sin(s*.8+i)*.015));this.orn.forEach(([g,y],i)=>{g.rotation.y=s*.18+i;g.position.y=y+Math.sin(s*.8+i)*.012});this.gifts.forEach((l,i)=>{const open=performance.now()<this.giftUntil[i]?1:Math.max(0,Math.sin(s*.9+i))*.25;this.giftMix[i]+=(open-this.giftMix[i])*Math.min(1,dt/120);l.rotation.x=-this.giftMix[i]*1.25;});if(this.revealStart!==null){const u=Math.min(1,(performance.now()-this.revealStart)/850);this.santa.scale.setScalar(.05+.95*(1-Math.pow(1-u,3)));if(u===1)this.revealStart=null;}this.pulses.forEach(([p,c],i)=>p.position.copy(c.getPoint((s*.7+i*.13)%1)));if(!this.snowGroup.visible)return;let a=this.points.geometry.attributes.position;for(let i=0;i<a.count;i++){a.array[i*3+1]-=this.vel[i]*Math.min(dt,100)/1000;if(a.array[i*3+1]<-1)a.array[i*3+1]=1.3}a.needsUpdate=true}});
+</script><a-scene mindar-image="imageTargetSrc: ./targets.mind?v=21; filterMinCF: 0.0005; filterBeta: 0.02; missTolerance: 12; warmupTolerance: 5; uiLoading: no;" renderer="alpha: true; preserveDrawingBuffer: true; antialias: auto" vr-mode-ui="enabled: false" xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false"><a-camera position="0 0 0" look-controls="enabled: false"></a-camera><a-entity id="target" mindar-image-target="targetIndex: 0"><a-entity id="steady" steady-anchor><a-entity id="decor"></a-entity></a-entity></a-entity></a-scene><script>
+const $=id=>document.getElementById(id),scene=document.querySelector('a-scene');let found=false;const status=s=>$('status').textContent=s;const mobile = matchMedia('(pointer: coarse)').matches || AFRAME.utils.device.isMobile();
+let cameraReady = false;
+let arReady = false;
+scene.addEventListener('renderstart', () => {
+  if (mobile) scene.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  queueMicrotask(watchCamera);
+}, {once: true});
+function watchCamera() {
+  const video = scene.systems['mindar-image-system'].video;
+  video?.addEventListener('loadeddata', () => {
+    cameraReady = true;
+    if (!arReady) introStatus.textContent = 'Cámara activa. Preparando el marcador…';
+  }, {once: true});
+}
+scene.addEventListener('arReady', () => {
+  arReady = cameraReady = true;
+  status('Apunta al marcador');
+  introStatus.textContent = 'Preparando la escena…';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $('decor').setAttribute('christmas', '');
+  }));
+}, {once: true});
+scene.addEventListener('arError', () => {
+  status('No se pudo iniciar la cámara');
+  showIntroError('Comprueba el permiso de cámara y que la página use HTTPS.');
+});$('target').addEventListener('targetFound',()=>{found=true;$('photo').disabled=!comp();status('NAVIDAD 5.6 REAL HOLOGRAM · Marcador detectado')});$('target').addEventListener('targetLost',()=>{found=false;$('photo').disabled=true;status('Apunta nuevamente al marcador')});const comp=()=>$('decor').components.christmas;const defaults=()=>({px:0,py:0,sc:1});const keys=['all','santa','gifts','orn'];let cal=Object.fromEntries(keys.map(k=>[k,defaults()]));try{let saved=JSON.parse(localStorage.getItem('navidad-grab3d-precarga-cal-v1')||'{}');for(const k of keys){for(const p of ['px','py','sc']){let v=saved?.[k]?.[p];if(typeof v==='number'&&Number.isFinite(v))cal[k][p]=p==='sc'?Math.max(.3,Math.min(3,v)):Math.max(-3,Math.min(3,v));}}}catch(e){};
+function applyCal(){const a=cal.all,o=$('decor').object3D;o.position.set(a.px,a.py,0);o.scale.setScalar(a.sc);const slots=comp()?.cinematicSlots;if(!slots)return;for(const k of ['santa','gifts','orn']){const v=cal[k];for(const {g,pivot} of slots[k]){g.scale.setScalar(v.sc);g.position.copy(pivot).multiplyScalar(1-v.sc);g.position.x+=v.px;g.position.y+=v.py;}}}
+function syncCal(){const a=cal[$('calPart').value];for(const id of ['px','py','sc'])$(id).value=a[id];}
+function saveCal(){try{localStorage.setItem('navidad-grab3d-precarga-cal-v1',JSON.stringify(cal));}catch(e){console.warn('No se guardó calibración',e);}}
+$('calPart').addEventListener('change',syncCal);for(const id of ['px','py','sc'])$(id).addEventListener('input',()=>{cal[$('calPart').value][id]=+$(id).value;applyCal();saveCal();});$('resetCal').onclick=()=>{cal[$('calPart').value]=defaults();syncCal();applyCal();saveCal();};$('decor').addEventListener('cinematic-ready',() => {
+  applyCal();
+  $('photo').disabled = !found;
+  requestAnimationFrame(() => {
+    clearTimeout(introWait);
+    intro.hidden = true;
+  });
+});scene.addEventListener('loaded',applyCal);syncCal();applyCal();const snowCanvas=$('snowOverlay'), snowCtx=snowCanvas.getContext('2d');let snowOn=true,lastSnow=0;const flakes=Array.from({length:mobile?70:160},()=>({x:Math.random(),y:Math.random(),r:.55+Math.random()*2.1,v:.04+Math.random()*.12,phase:Math.random()*6.28}));
+function drawSnow(t){const w=snowCanvas.clientWidth,h=snowCanvas.clientHeight,d=Math.min(devicePixelRatio||1,mobile?1:2);if(!w||!h)return;let W=Math.round(w*d),H=Math.round(h*d);if(snowCanvas.width!==W||snowCanvas.height!==H){snowCanvas.width=W;snowCanvas.height=H}const dt=Math.min((t-(lastSnow||t))/1000,.05);lastSnow=t;snowCtx.setTransform(d,0,0,d,0,0);snowCtx.clearRect(0,0,w,h);if(!snowOn)return;for(const f of flakes){f.y=(f.y+f.v*dt)%1;const x=f.x*w+Math.sin(t*.001+f.phase)*12,y=f.y*h;snowCtx.beginPath();snowCtx.arc(x,y,f.r,0,Math.PI*2);snowCtx.fillStyle='rgba(255,255,255,.78)';snowCtx.shadowColor='#537d99';snowCtx.shadowBlur=0;snowCtx.fill()}snowCtx.shadowBlur=0}
+function snowLoop(t){
+ if(!intro.hidden)return requestAnimationFrame(snowLoop);
+ if(cameraReady&&snowOn&&!document.hidden&&t-lastSnow>=(mobile?1000/30:0))drawSnow(t);
+ requestAnimationFrame(snowLoop);
+}requestAnimationFrame(snowLoop);
+$('snow').onclick=()=>{snowOn=!snowOn;$('snow').setAttribute('aria-pressed',String(snowOn));$('snow').textContent=snowOn?'❄ Nieve: ON':'❄ Nieve: OFF';drawSnow(performance.now())};$('fx').onclick=()=>{let c=comp();if(c)c.fx.visible=!c.fx.visible};const customAudio=new Audio('./assets51/musica.mp3?v=54');customAudio.loop=true;customAudio.preload='none';
+const greetingAudio=new Audio('./assets51/saludo.mp3?v=54');greetingAudio.preload='none';
+let audioGraph=null;
+function ensureAudio(){
+ if(!audioGraph){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio no compatible');const ac=new AC(),mix=ac.createMediaStreamDestination(),mg=ac.createGain(),vg=ac.createGain(),master=ac.createGain();mg.gain.value=.75;vg.gain.value=1;master.gain.value=.85;ac.createMediaElementSource(customAudio).connect(mg);ac.createMediaElementSource(greetingAudio).connect(vg);mg.connect(master);vg.connect(master);master.connect(ac.destination);master.connect(mix);audioGraph={ac,mix,mg};}return audioGraph;
+}
+function duck(on){if(audioGraph){const {ac,mg}=audioGraph;mg.gain.setTargetAtTime(on?.15:.75,ac.currentTime,.03);}}
+$('music').onclick=async()=>{try{const g=ensureAudio();await g.ac.resume();if(customAudio.paused){duck(!greetingAudio.paused);await customAudio.play();$('music').textContent='Ⅱ Música';}else{customAudio.pause();$('music').textContent='♫ Música';}}catch(e){status('Error de música: '+e.message);}};
+let capturePending=false;
+$('photo').onclick=()=>{if(!found){status('Enfoca el marcador hasta ver los objetos 3D');return;} capturePending=true;};
+AFRAME.registerComponent('capture-frame',{tock(){if(capturePending){capturePending=false;capturePhoto();}if(recording)recordFrame();}});
+scene.setAttribute('capture-frame','');
+function capturePhoto(){try{
+if(!found||!$('target').object3D.visible)throw Error('Se perdió el marcador. Enfoca hasta ver los objetos y vuelve a capturar'); if(!comp()?.fx.visible)throw Error('Activa los efectos antes de capturar');
+const v=arVideo(),gl=scene.renderer?.domElement||scene.canvas;
+if(!v||!gl||!gl.width||!gl.height||!scene.camera||!scene.renderer)throw Error('Motor gráfico aún no disponible');
+const gr=renderRect(gl),vr=cameraRect(v,gr);if(!gr.width||!gr.height||!vr.width||!vr.height)throw Error('Pantalla aún no preparada. Espera a que termine el ajuste de orientación');
+const out=document.createElement('canvas');out.width=gl.width;out.height=gl.height;const ctx=out.getContext('2d');
+const composite=(source,r)=>ctx.drawImage(source,(r.left-gr.left)*out.width/gr.width,(r.top-gr.top)*out.height/gr.height,r.width*out.width/gr.width,r.height*out.height/gr.height);
+// Capture the camera, then render and read the WebGL framebuffer in the same call.
+composite(v,vr);ctx.drawImage(gl,0,0,out.width,out.height);
+if(snowOn){drawSnow(performance.now());if(snowCanvas.width&&snowCanvas.height)composite(snowCanvas,snowCanvas.getBoundingClientRect())}
+out.toBlob(b=>{if(!b)return status('No se pudo guardar');if($('shot').src.startsWith('blob:'))URL.revokeObjectURL($('shot').src);let url=URL.createObjectURL(b);$('shot').src=url;$('save').href=url;$('preview').style.display='flex'},'image/png');
+}catch(e){status('Error de captura: '+e.message)}};$('close').onclick=()=>$('preview').style.display='none';
+
+// Optional features, isolated from the existing capture path.
+$('immersive').onclick=()=>$('ui').classList.add('immersive');$('exitImm').onclick=()=>$('ui').classList.remove('immersive');
+function restoreMusic(){duck(false);$('voice').textContent='🎅 Saludo';}
+greetingAudio.addEventListener('ended',restoreMusic);greetingAudio.addEventListener('error',restoreMusic);
+$('voice').onclick=async()=>{if(!greetingAudio.paused){greetingAudio.pause();greetingAudio.currentTime=0;restoreMusic();return;}try{const g=ensureAudio();await g.ac.resume();duck(true);greetingAudio.currentTime=0;await greetingAudio.play();$('voice').textContent='■ Detener saludo';}catch(e){restoreMusic();status('Error de saludo: '+e.message);}};
+$('target').addEventListener('targetFound',()=>{const c=comp();if(c){c.revealStart=null;c.santa.scale.setScalar(1);}});
+scene.addEventListener('click',e=>{if(!found||!comp()?.fx.visible||!scene.camera)return;const c=comp(),T=AFRAME.THREE;const gl=scene.renderer?.domElement;if(!gl||e.target!==gl)return;const r=gl.getBoundingClientRect();const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),scene.camera);const groups=c.gifts.map(l=>l.parent);const hits=ray.intersectObjects(groups,true).filter(h=>{let o=h.object;while(o){if(!o.visible)return false;o=o.parent;}return true;});if(hits.length){let o=hits[0].object;while(o&&!groups.includes(o))o=o.parent;const i=groups.indexOf(o);if(i>=0)c.giftUntil[i]=performance.now()+3000;}});
+
+let recording=null;
+
+// Camera selection and layout: use the real MindAR video, never a preview.
+function arVideo(){const v=scene.systems['mindar-image-system']?.video;return v&&v.videoWidth&&v.videoHeight&&v.readyState>=2?v:null;}
+function renderRect(gl){const r=gl.getBoundingClientRect();return r.width&&r.height?r:scene.getBoundingClientRect();}
+function cameraRect(v,base){const r=v.getBoundingClientRect();if(r.width&&r.height)return r;const k=Math.max(base.width/v.videoWidth,base.height/v.videoHeight),w=v.videoWidth*k,h=v.videoHeight*k;return {width:w,height:h,left:base.left+(base.width-w)/2,top:base.top+(base.height-h)/2};}
+$('restartView').onclick=()=>location.reload();let layoutTimer,initialVideoSize='',lastLandscape=matchMedia('(orientation:landscape)').matches;
+function refreshLayout(){clearTimeout(layoutTimer);layoutTimer=setTimeout(()=>{const sys=scene.systems['mindar-image-system'],v=arVideo();if(!sys?.controller||!v)return;const key=v.videoWidth+'x'+v.videoHeight;if(initialVideoSize&&key!==initialVideoSize){if(recording){stopRecording();status('Orientación de cámara modificada. Guarda el video y recarga la página');}else{status('Cámara redimensionada. Pulsa Reiniciar vista');$('restartView').hidden=false;}return;}try{scene.resize();sys._resize();drawSnow(performance.now());}catch(e){console.warn('Ajuste de orientación',e);}},300);}
+scene.addEventListener('arReady',()=>{const v=arVideo()||scene.systems['mindar-image-system']?.video;if(v)initialVideoSize=v.videoWidth+'x'+v.videoHeight;refreshLayout();});
+window.addEventListener('resize',()=>{const next=matchMedia('(orientation:landscape)').matches;if(next!==lastLandscape){lastLandscape=next;if(recording)stopRecording();}refreshLayout();});
+window.addEventListener('orientationchange',refreshLayout);window.visualViewport?.addEventListener('resize',refreshLayout);
+
+const videoPreview=document.createElement('video');videoPreview.id='videoPreview';videoPreview.controls=true;videoPreview.playsInline=true;videoPreview.style.display='none';$('preview').insertBefore(videoPreview,$('save'));
+// Existing photo preview remains untouched except for switching back from video.
+const oldPhoto=$('photo').onclick;$('photo').onclick=()=>{if(recording){status('Detén el video antes de tomar una fotografía');return;}videoPreview.pause();videoPreview.style.display='none';$('shot').style.display='';$('save').download='navidad-ar.png';$('save').textContent='Guardar fotografía';oldPhoto();};
+function recordFrame(){const a=recording;if(!a)return;try{const now=performance.now();if(now-a.last<1000/24)return;a.last=now;const gl=scene.renderer?.domElement;const v=arVideo();if(!gl||!v)return;const gr=renderRect(gl),vr=cameraRect(v,gr);if(!gr.width||!gr.height||!vr.width||!vr.height)return;const ctx=a.ctx,w=a.canvas.width,h=a.canvas.height;ctx.clearRect(0,0,w,h);const layer=(src,r)=>ctx.drawImage(src,(r.left-gr.left)*w/gr.width,(r.top-gr.top)*h/gr.height,r.width*w/gr.width,r.height*h/gr.height);layer(v,vr);ctx.drawImage(gl,0,0,w,h);if(snowOn&&snowCanvas.width&&snowCanvas.height)layer(snowCanvas,snowCanvas.getBoundingClientRect());}catch(e){stopRecording();status('Error de video: '+e.message);}}
+function stopRecording(){if(recording&&recording.rec.state!=='inactive')recording.rec.stop();}
+$('record').onclick=async()=>{if(recording){stopRecording();return;}if(!found||!comp()){status('Detecta el marcador antes de grabar');return;}if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){status('Grabación no compatible con este navegador');return;}let stream;try{const graph=ensureAudio();await graph.ac.resume();if(recording)return;const gl=scene.renderer.domElement,canvas=document.createElement('canvas'),ratio=Math.min(1,1280/Math.max(gl.width,gl.height));canvas.width=Math.max(2,Math.round(gl.width*ratio/2)*2);canvas.height=Math.max(2,Math.round(gl.height*ratio/2)*2);stream=canvas.captureStream(24);const audioTrack=graph.mix.stream.getAudioTracks()[0];if(!audioTrack)throw Error('No hay pista de audio disponible');stream.addTrack(audioTrack.clone());const mime=['video/mp4;codecs=avc1.42001f,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m));if(!mime)throw Error('Este navegador no admite MP4 nativo. Prueba otro navegador actualizado');const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000,audioBitsPerSecond:128000});const a={canvas,ctx:canvas.getContext('2d'),rec,stream,last:0,chunks:[]};recording=a;rec.ondataavailable=e=>{if(e.data.size)a.chunks.push(e.data);};rec.onstop=()=>{clearTimeout(a.timeout);clearInterval(a.countdown);a.stream.getTracks().forEach(t=>t.stop());recording=null;$('record').textContent='● Video MP4';if(!a.chunks.length){status('No se produjo video');return;}const type=rec.mimeType||a.chunks[0].type;if(!type||!type.includes('mp4')){status('El navegador no generó MP4; grabación descartada');return;}if(videoPreview.src.startsWith('blob:'))URL.revokeObjectURL(videoPreview.src);const url=URL.createObjectURL(new Blob(a.chunks,{type}));videoPreview.src=url;videoPreview.style.display='block';$('shot').style.display='none';$('save').href=url;$('save').download='navidad-ar.mp4';$('save').textContent='Guardar video';$('preview').style.display='flex';};rec.onerror=()=>{stopRecording();status('Error al grabar video');};recordFrame();rec.start(500);a.timeout=setTimeout(stopRecording,40000);$('record').textContent='■ 40 s';const start=performance.now();a.countdown=setInterval(()=>{if(recording===a)$('record').textContent='■ '+Math.max(0,Math.ceil((40000-(performance.now()-start))/1000))+' s';},250);}catch(e){recording=null;stream?.getTracks().forEach(t=>t.stop());status('Video no disponible: '+e.message);}};
+$('close').addEventListener('click',()=>videoPreview.pause());document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRecording();});
+</script></body></html>
